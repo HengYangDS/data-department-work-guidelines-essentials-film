@@ -28,6 +28,9 @@ All notable changes to the DDWG essentials films and their build are recorded he
 - Windows from the Mise supply: ETHOS's pin loses its `windows-arm64` and `windows-x64` archives,
   and the Mise lock loses the `windows-x64` table of each of its four tools (ETHOS, Node, Python and
   uv). Its Linux tables stay.
+- Windows from uv's lock, through `environments = ["sys_platform != 'win32'"]` under
+  `[tool.uv]`: its 159 Windows wheels, its three markers for Windows and colorama, which only
+  Windows needs; and the commented example of the OpenSpec configuration that named Windows.
 
 ## [1.0.2] - 2026-11-17
 
