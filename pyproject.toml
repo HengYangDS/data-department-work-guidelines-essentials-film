@@ -18,6 +18,8 @@ build-backend = "hatchling.build"
 package = false
 prerelease = "disallow"
 exclude-newer = "24 hours"
+# The lock solves for every platform but win32, which the owner removed on 25 November 2026.
+environments = ["sys_platform != 'win32'"]
 
 # The film engine, at the release whose tag the lock pins to its commit. The film needs 0.21.2 or
 # later, which renders each edition's player from the summary and colours the declaration holds,
