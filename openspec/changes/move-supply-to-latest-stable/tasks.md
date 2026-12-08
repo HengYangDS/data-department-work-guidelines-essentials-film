@@ -3,8 +3,9 @@
 - [x] 1.1 Move the npm pins and the `undici` override the proposal names and re-resolve
       `package-lock.json` with `npm install --package-lock-only` and
       `npm update --package-lock-only`. Done when the lock diff holds only version moves, every
-      `resolved` URL is on `registry.npmjs.org` and every entry keeps its integrity. 31
-      entries moved, none added or removed.
+      `resolved` URL is on `registry.npmjs.org` and every entry keeps its integrity. 29
+      entries moved, none added or removed; HyperFrames stays at 0.9.46 and `undici` moves to
+      7.30.5 because the engine refuses any other HyperFrames (`require_renderer`).
 - [x] 1.2 Move `coverage` in `pyproject.toml` and re-resolve `uv.lock` with `uv lock --upgrade`.
       Done when `uv lock --check` passes and the lock's only move is that pin. `coverage`
       7.17.5 moved to 7.18.0; nothing else in the lock changed.
