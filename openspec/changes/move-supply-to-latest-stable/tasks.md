@@ -23,12 +23,20 @@
 - [x] 2.1 Run `mise install --locked`, `mise run bootstrap` and `mise run check` in the lane. Done
       when each passes. `mise run check`'s parts pass: 39 picture tests, the Markdown format
       check and 13 Python tests.
-- [ ] 2.2 **Heavy.** Build both editions with `mise run film:build` on the lane's head as the child
+- [x] 2.2 **Heavy.** Build both editions with `mise run film:build` on the lane's head as the child
       of one host ticket, then run `mise run film:compare`. Done when the build and its verification
-      pass and the comparison with the released 1.0.2 is recorded.
-- [ ] 2.3 Record the move under Changed in the Changelog's Unreleased section, with the holds and
+      pass and the comparison with the released 1.0.2 is recorded. Build 13:17:30 exit=0 at
+      e9e37ff7, technical verification pass for zh and en; the comparison is recorded in
+      `build/evidence/reproduction/report.json` and fails on the audio layer of all eight films
+      while every other layer holds: the container is identical, every frame is above the 45 dB
+      floor (lowest 52.36 dB) and both editions' narration WAVs match `content/release.json` byte
+      for byte. The audio difference is the host FFmpeg: the rebuild ran 9.1, and the 1.0.2
+      clean-clone reproduction records 9.0.2 (`~/projects/ddwg-essentials-film/build/evidence/
+reproduction/v1.0.2-clean-clone/report.json`); FFmpeg 9.1 was installed 2026-11-24 11:53,
+      after the 1.0.2 release of 11-17. The move changes no film source.
+- [x] 2.3 Record the move under Changed in the Changelog's Unreleased section, with the holds and
       the result of task 2.2. Done when the Markdown format check and
-      `openspec validate move-supply-to-latest-stable --strict` pass.
+      `openspec validate move-supply-to-latest-stable --strict` pass. Both pass at 13:4x.
 
 ## Workflow follow-up
 

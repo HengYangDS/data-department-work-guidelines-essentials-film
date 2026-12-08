@@ -6,6 +6,17 @@ All notable changes to the DDWG essentials films and their build are recorded he
 
 ### Changed
 
+- The supply moves to the newest stable releases that are a day old, as the owner directed on 8
+  December 2026 for every repository that ETHOS governs: Node 26.14.0 instead of 26.13.1, uv
+  0.13.13 instead of 0.13.10, coverage 7.18.0 instead of 7.17.5 and the hosted GitHub job's Mise
+  2026.12.4 instead of 2026.11.14; the npm and uv locks take the newest releases their declarations
+  admit (29 lock entries moved, none added or removed). HyperFrames stays at 0.9.46 because the
+  engine that renders the films refuses any other, with the undici override on its line at 7.30.5.
+  Both editions rebuild and verify (technical verification pass for zh and en, 13:17:30), and the
+  comparison with the released 1.0.2 differs only in the audio layer: the narration WAVs match
+  `content/release.json`, the container is identical and every frame is above the 45 dB floor; the
+  audio encoded differently because the host FFmpeg moved from 9.0.2, which the 1.0.2 reproduction
+  records, to 9.1 on 24 November 2026. The films of 1.0.2 are unchanged.
 - The repository runs ETHOS 0.2.0-beta.12 instead of 0.2.0-beta.10, the hosted GitHub job installs
   Mise 2026.11.14 instead of 2026.11.8, and the hosted jobs keep their CI artifacts for 14 days.
 - Mise, npm and uv take a release only once it is a day old: Mise's `minimum_release_age` is 24
