@@ -28,7 +28,8 @@ manifest, picture, test or gate.
 - [x] 3.1 In the Changelog's `Unreleased` section, name ETHOS 0.2.0-beta.14 instead of
       0.2.0-beta.12, OpenSpec 2.3.0 and `jdx/mise-action` v5.3.0 in the line that records the ETHOS
       release. Done when the Markdown format check passes.
-- [ ] 3.2 Run the repository's check on the lane head. Done when `mise run check` passes.
+- [x] 3.2 Run the repository's check on the lane head. Done when `mise run check` passes.
+      At `51e8f8a` it passes: 39 Node tests, 13 Python tests and the Markdown check.
 
 ## Workflow follow-up
 
