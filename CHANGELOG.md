@@ -17,8 +17,10 @@ All notable changes to the DDWG essentials films and their build are recorded he
   `content/release.json`, the container is identical and every frame is above the 45 dB floor; the
   audio encoded differently because the host FFmpeg moved from 9.0.2, which the 1.0.2 reproduction
   records, to 9.1 on 24 November 2026. The films of 1.0.2 are unchanged.
-- The repository runs ETHOS 0.2.0-beta.12 instead of 0.2.0-beta.10, the hosted GitHub job installs
-  Mise 2026.11.14 instead of 2026.11.8, and the hosted jobs keep their CI artifacts for 14 days.
+- The repository runs ETHOS 0.2.0-beta.14 instead of 0.2.0-beta.10, so its OpenSpec gate runs
+  OpenSpec 2.3.0; the hosted GitHub job installs Mise 2026.11.14 instead of 2026.11.8 through
+  `jdx/mise-action` v5.3.0 instead of v5.2.7, and the hosted jobs keep their CI artifacts for 14
+  days.
 - Mise, npm and uv take a release only once it is a day old: Mise's `minimum_release_age` is 24
   hours, npm reads `min-release-age=1` from the repository's own `.config/npm/npmrc`, and uv's
   `exclude-newer` is 24 hours. No locked version changes. The films of 1.0.2 are unchanged.
