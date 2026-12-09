@@ -15,15 +15,15 @@ NPM_CONFIG_USERCONFIG = "{{ config_root }}/.config/npm/npmrc"
 # The repository's common verbs; the npm scripts and the frozen uv environment they call own the commands.
 [tasks.bootstrap]
 description = "Prepare the frozen Python environment and the locked npm packages"
-run = ["uv sync --python 3.12 --frozen --group dev", "npm ci --include=dev"]
+run = ["uv sync --python 3.14 --frozen --group dev", "npm ci --include=dev"]
 depends_post = ["check:dependencies"]
 
 [tasks."check:dependencies"]
 description = "Verify that the lock is current and the installed dependency graphs match the frozen inputs"
 run = [
-  "uv lock --python 3.12 --check --offline",
-  "uv sync --python 3.12 --frozen --check --offline --group dev",
-  "uv run --python 3.12 --frozen --offline --no-sync --group dev uv pip check",
+  "uv lock --python 3.14 --check --offline",
+  "uv sync --python 3.14 --frozen --check --offline --group dev",
+  "uv run --python 3.14 --frozen --offline --no-sync --group dev uv pip check",
   "npm ls --all --include=dev",
 ]
 
@@ -33,7 +33,7 @@ depends = ["check:dependencies"]
 run = [
   "npm test",
   "npm run format:markdown:check",
-  "uv run --python 3.12 --frozen --offline --group dev python -m pytest -q tests",
+  "uv run --python 3.14 --frozen --offline --group dev python -m pytest -q tests",
 ]
 
 [tasks.fix]
@@ -45,65 +45,65 @@ run = "npm run format:markdown"
 # names a Hugging Face mirror where the hub is unreachable.
 [tasks."film:supply"]
 description = "Install the pinned browser build and speech models below build/runtime/tool-cache"
-run = "uv run --python 3.12 --frozen --offline python -m filmkit.supply"
+run = "uv run --python 3.14 --frozen --offline python -m filmkit.supply"
 
 [tasks."film:narrate"]
 description = "Narrate both editions from their casts' seeds, then align and transcribe them"
 run = [
-  "uv run --python 3.12 --frozen --offline python -m filmkit.narration.narrate --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.narration.narrate --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.narration.narrate --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.narration.narrate --language en",
 ]
 
 [tasks."film:sound"]
 description = "Select each edition's recordings, assemble its soundtrack, write its captions and pass the sound gate"
 run = [
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce select --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce assemble --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce refresh-captions --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce check-sound --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce select --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce assemble --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce refresh-captions --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce check-sound --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce select --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce assemble --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce refresh-captions --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce check-sound --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce select --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce assemble --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce refresh-captions --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce check-sound --language en",
 ]
 
 [tasks."film:picture"]
 description = "Stage each edition's picture, check its geometry and its cover in the browser and its audits, render it with the locked renderer and validate it, then stage, render and validate its uncaptioned picture and prove that the two differ only by the captions"
 run = [
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce stage-picture --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.tools geometry-check build/runtime/work/final-delivery-zh-uhd build/evidence/editions/zh/picture-geometry.json 2 --gate-row-gaps",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.tools player-check cover build/runtime/work/final-delivery-zh-uhd assets/cover/ddwg-essentials-cover.png build/runtime/work/cover-zh.png",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce check-picture --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce render-picture --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce validate-picture --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce stage-picture --language zh --uncaptioned",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce render-picture --language zh --uncaptioned",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce validate-picture --language zh --uncaptioned",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce compare-pictures --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce stage-picture --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.tools geometry-check build/runtime/work/final-delivery-en-uhd build/evidence/editions/en/picture-geometry.json 2 --gate-row-gaps",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.tools player-check cover build/runtime/work/final-delivery-en-uhd assets/cover/ddwg-essentials-cover-en.png build/runtime/work/cover-en.png",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce check-picture --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce render-picture --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce validate-picture --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce stage-picture --language en --uncaptioned",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce render-picture --language en --uncaptioned",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce validate-picture --language en --uncaptioned",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce compare-pictures --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce stage-picture --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.tools geometry-check build/runtime/work/final-delivery-zh-uhd build/evidence/editions/zh/picture-geometry.json 2 --gate-row-gaps",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.tools player-check cover build/runtime/work/final-delivery-zh-uhd assets/cover/ddwg-essentials-cover.png build/runtime/work/cover-zh.png",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce check-picture --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce render-picture --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce validate-picture --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce stage-picture --language zh --uncaptioned",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce render-picture --language zh --uncaptioned",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce validate-picture --language zh --uncaptioned",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce compare-pictures --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce stage-picture --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.tools geometry-check build/runtime/work/final-delivery-en-uhd build/evidence/editions/en/picture-geometry.json 2 --gate-row-gaps",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.tools player-check cover build/runtime/work/final-delivery-en-uhd assets/cover/ddwg-essentials-cover-en.png build/runtime/work/cover-en.png",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce check-picture --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce render-picture --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce validate-picture --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce stage-picture --language en --uncaptioned",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce render-picture --language en --uncaptioned",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce validate-picture --language en --uncaptioned",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce compare-pictures --language en",
 ]
 
 [tasks."film:package"]
 description = "Package each edition's viewing members and both of its films"
 run = [
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce package-metadata --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce package-film --language zh",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce package-metadata --language en",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.produce package-film --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce package-metadata --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce package-film --language zh",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce package-metadata --language en",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.produce package-film --language en",
 ]
 
 [tasks."film:verify"]
 description = "Verify both editions' films and every input they bind; a rebuild carries no review"
-run = "uv run --python 3.12 --frozen --offline python -m filmkit.delivery.verification --technical-only --language all"
+run = "uv run --python 3.14 --frozen --offline python -m filmkit.delivery.verification --technical-only --language all"
 
 [tasks."film:build"]
 description = "Build and verify both editions from the tracked sources and the supplied inputs"
@@ -118,19 +118,19 @@ run = [
 [tasks."film:deliver"]
 description = "Deliver the reviewed editions to the film's Documents folder with rsync and read them back"
 run = [
-  "uv run --python 3.12 --frozen --offline python -m filmkit.delivery.verification --language all",
-  "uv run --python 3.12 --frozen --offline python -m filmkit.delivery.documents_folder",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.delivery.verification --language all",
+  "uv run --python 3.14 --frozen --offline python -m filmkit.delivery.documents_folder",
 ]
 
 [tasks."film:compare"]
 description = "Compare the build with the published release in build/artifacts/release under the reproduction standard"
-run = "uv run --python 3.12 --frozen --offline python -m filmkit.delivery.reproduction"
+run = "uv run --python 3.14 --frozen --offline python -m filmkit.delivery.reproduction"
 
 # The ETHOS gates resolve these only from this lock, never from PATH: Node for the picture checks,
-# Python and uv for the suite. Python stays on the 3.12 line that the films select.
+# Python and uv for the suite. Python stays on the 3.14 line that the films select.
 [tools]
 node = "26.14.0"
-python = "3.12.16"
+python = "3.14.10"
 uv = "0.13.13"
 
 # The ETHOS release declaration published with v0.2.0-beta.14: its linux-arm64, linux-x64 and macos-arm64 rows.

@@ -4,7 +4,7 @@ dynamic = ["version"]
 description = "Rebuild the DDWG essentials films from their sources with the filmkit engine"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.12,<3.15"
+requires-python = ">=3.14,<3.15"
 dependencies = ["filmkit"]
 
 [build-system]
